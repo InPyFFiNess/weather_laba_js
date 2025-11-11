@@ -1,0 +1,206 @@
+/* Общие стили */
+body {
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  transition: background 0.8s, color 0.8s;
+  padding: 40px 20px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #333;
+}
+
+/* Контейнер кнопок */
+.controls {
+  margin-bottom: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Кнопки городов */
+button {
+  margin: 5px;
+  padding: 14px 24px;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #2c3e50;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  font-size: 15px;
+  min-width: 110px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 2px solid transparent;
+}
+
+button:hover {
+  background: #3498db;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.3);
+}
+
+button:active {
+  transform: translateY(-1px);
+}
+
+/* Уведомления */
+#message {
+  margin: 20px 0;
+  font-weight: bold;
+  padding: 16px 24px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  font-size: 16px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  backdrop-filter: blur(10px);
+}
+
+#message.info {
+  background: rgba(52, 152, 219, 0.15);
+  color: #2c3e50;
+  border: 1px solid rgba(52, 152, 219, 0.3);
+}
+
+#message.success {
+  background: rgba(46, 204, 113, 0.15);
+  color: #27ae60;
+  border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+#message.error {
+  background: rgba(231, 76, 60, 0.15);
+  color: #c0392b;
+  border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+/* Контейнер погоды */
+#weather {
+  margin-top: 30px;
+  font-size: 18px;
+  opacity: 0;
+  color: #2c3e50;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 35px 40px;
+  border-radius: 20px;
+  display: inline-block;
+  min-width: 280px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#weather img {
+  width: 90px;
+  height: 90px;
+  margin-top: 15px;
+  filter: drop-shadow(2px 2px 8px rgba(0, 0, 0, 0.2));
+}
+
+#weather strong {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+#weather div {
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+/* Анимация появления */
+.fade-in {
+  animation: fadeIn 0.8s forwards;
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(25px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Стили фона для разных типов погоды */
+.clear { 
+  background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+  color: #2c3e50;
+}
+
+.clouds { 
+  background: linear-gradient(135deg, #bdc3c7 0%, #2c3e50 100%);
+  color: #ecf0f1;
+}
+
+.rain { 
+  background: linear-gradient(135deg, #373b44 0%, #4286f4 100%);
+  color: #ecf0f1;
+}
+
+.snow { 
+  background: linear-gradient(135deg, #8e9eab 0%, #eef2f3 100%);
+  color: #2c3e50;
+}
+
+.default {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #333;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  body {
+    padding: 30px 15px;
+  }
+  
+  .controls {
+    gap: 8px;
+  }
+  
+  button {
+    padding: 12px 18px;
+    min-width: 100px;
+    font-size: 14px;
+  }
+  
+  #weather {
+    padding: 25px 30px;
+    min-width: 250px;
+    margin: 20px 10px;
+  }
+  
+  #weather strong {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .controls {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  button {
+    width: 200px;
+  }
+  
+  #weather {
+    padding: 20px 25px;
+  }
+  
+  #weather img {
+    width: 80px;
+    height: 80px;
+  }
+}
